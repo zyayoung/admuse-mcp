@@ -5,12 +5,13 @@ import {
   CallToolRequestSchema, ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 
-const RAW = "https://raw.githubusercontent.com/Tencent/Admuse/main/";
+const API = "https://api.github.com/repos/Tencent/Admuse/contents/";
 const cache = new Map();
 async function fetchRaw(path) {
   if (cache.has(path)) return cache.get(path);
-  const r = await fetch(RAW + path);
-  const t = await r.text();
+  const r = await fetch(API + path, { headers: { "User-Agent": "admuse-mcp" } });
+  const j = await r.json();
+  const t = Buffer.from(j.content || "", "base64").toString("utf8");
   cache.set(path, t);
   return t;
 }

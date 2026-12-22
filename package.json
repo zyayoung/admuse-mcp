@@ -1,0 +1,9 @@
+{
+  "name": "@zyayoung/admuse-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Tencent Admuse — plan and render video ads from one product photo inside any MCP client",
+  "type": "module",
+  "bin": {"admuse-mcp": "index.js"},
+  "dependencies": {"@modelcontextprotocol/sdk": "^1.0.0"},
+  "license": "Apache-2.0"
+}
